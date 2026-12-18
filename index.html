@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz 11 meses de mejores amigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #efe6d5;
+      --paper-dark: #d9cbb3;
+      --ink: #4a3f35;
+      --accent: #b86b5a;
+      --cream: #fbf7f1;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at top, #f7f1e6 0%, var(--paper) 45%, #e3d6c1 100%);
+    }
+
+    /* subtle paper grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.18;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.035'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+
+    /* soft vignette */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0) 40%, rgba(74, 54, 38, 0.18) 100%);
+    }
+
+    .scene {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    /* The drifting wall */
+    .wall {
+      position: absolute;
+      width: 140vmax;
+      height: 140vmax;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      animation: drift 48s ease-in-out infinite alternate;
+      transform-origin: center center;
+      filter: drop-shadow(0 10px 18px rgba(50, 35, 20, 0.08));
+    }
+
+    @keyframes drift {
+      0%   { transform: translate(-50%, -50%) scale(1) rotate(-0.6deg); }
+      25%  { transform: translate(-52%, -48%) scale(1.04) rotate(0.3deg); }
+      50%  { transform: translate(-48%, -52%) scale(1.08) rotate(-0.2deg); }
+      75%  { transform: translate(-51%, -49%) scale(1.04) rotate(0.5deg); }
+      100% { transform: translate(-49%, -51%) scale(1.02) rotate(-0.4deg); }
+    }
+
+    .photo {
+      position: absolute;
+      background: var(--cream);
+      padding: 14px; /* marco vintage limpio */
+      border-radius: 3px;
+      box-shadow:
+        0 2px 4px rgba(40, 28, 18, 0.12),
+        0 14px 28px rgba(40, 28, 18, 0.18),
+        0 0 0 1px rgba(90, 70, 50, 0.08);
+      transform-origin: center center;
+      transition: transform 0.6s ease;
+      will-change: transform;
+    }
+
+    /* inner mat */
+    .photo .mat {
+      background: #f6f1e8;
+      padding: 6px;
+      box-shadow: inset 0 0 0 1px rgba(120, 95, 70, 0.18);
+    }
+
+    .photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.82) contrast(1.02) sepia(0.18) brightness(1.02);
+      border-radius: 1px;
+    }
+
+    /* vintage fade overlay on photo */
+    .photo .mat::after {
+      content: "";
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 245, 225, 0.22) 0%,
+        rgba(255, 235, 210, 0.05) 40%,
+        rgba(80, 55, 35, 0.10) 100%
+      );
+      pointer-events: none;
+      border-radius: 1px;
+      mix-blend-mode: soft-light;
+    }
+
+    /* decorative tape */
+    .photo .tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 72px;
+      height: 22px;
+      background: linear-gradient(to bottom, rgba(255, 248, 225, 0.75), rgba(235, 220, 185, 0.65));
+      border: 1px solid rgba(180, 160, 120, 0.25);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+      border-radius: 2px;
+      opacity: 0.85;
+      backdrop-filter: blur(0.5px);
+    }
+    .photo .tape.tape-right {
+      left: auto;
+      right: 18px;
+      top: -8px;
+      transform: rotate(12deg);
+      width: 54px;
+    }
+    .photo .tape.tape-left {
+      left: 18px;
+      top: -8px;
+      transform: translateX(0) rotate(-14deg);
+      width: 54px;
+    }
+
+    /* gentle individual float */
+    @keyframes bob {
+      0%, 100% { margin-top: 0px; }
+      50% { margin-top: -8px; }
+    }
+
+    /* Center title card */
+    .title-card {
+      position: relative;
+      z-index: 20;
+      text-align: center;
+      padding: 32px 48px 28px;
+      background: rgba(251, 247, 241, 0.82);
+      border-radius: 6px;
+      box-shadow:
+        0 8px 24px rgba(50, 35, 20, 0.18),
+        0 2px 6px rgba(50, 35, 20, 0.10),
+        0 0 0 1px rgba(120, 90, 60, 0.12);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      max-width: min(760px, 86vw);
+      border: 10px solid transparent;
+      background-image:
+        linear-gradient(rgba(251, 247, 241, 0.88), rgba(251, 247, 241, 0.88)),
+        linear-gradient(135deg, #d8c9ad, #f3ead8, #d2bf9f);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+    }
+
+    .title-card .eyebrow {
+      font-family: 'Caveat', cursive;
+      font-size: 28px;
+      color: var(--accent);
+      margin: 0 0 8px 0;
+      letter-spacing: 0.5px;
+    }
+
+    .title-card h1 {
+      margin: 0;
+      font-size: clamp(34px, 6.2vw, 76px);
+      line-height: 1.1;
+      font-weight: 700;
+      color: #4a372c;
+      letter-spacing: 0.5px;
+      text-wrap: balance;
+    }
+
+    .title-card h1 .script {
+      display: block;
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.62em;
+      margin-top: 10px;
+      letter-spacing: 0;
+    }
+
+    .title-card .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 18px auto 14px;
+      color: #b79a84;
+      font-size: 18px;
+    }
+    .title-card .divider::before,
+    .title-card .divider::after {
+      content: "";
+      height: 1px;
+      width: 120px;
+      max-width: 22vw;
+      background: linear-gradient(to right, transparent, #c9b59a);
+    }
+    .title-card .divider::after {
+      background: linear-gradient(to left, transparent, #c9b59a);
+    }
+
+    .title-card .note {
+      margin: 0;
+      font-size: 16px;
+      color: #7a6a5a;
+      font-style: italic;
+      letter-spacing: 0.3px;
+    }
+
+    /* little corner ornaments */
+    .corner {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-color: #c9b08f;
+      border-style: solid;
+      opacity: 0.8;
+    }
+    .corner.tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; }
+    .corner.tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; }
+    .corner.bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; }
+    .corner.br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; }
+
+    /* soft glow behind card */
+    .glow {
+      position: absolute;
+      width: min(800px, 90vw);
+      height: 340px;
+      background: radial-gradient(ellipse at center, rgba(255, 248, 235, 0.75) 0%, rgba(255, 248, 235, 0.0) 70%);
+      z-index: 10;
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    /* small footer hint */
+    .footer-hint {
+      position: fixed;
+      bottom: 14px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Caveat', cursive;
+      font-size: 20px;
+      color: #8a7666;
+      opacity: 0.75;
+      z-index: 30;
+      pointer-events: none;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+    }
+
+    @media (max-width: 700px) {
+      .title-card { padding: 28px 24px 24px; }
+      .photo { padding: 10px; }
+      .photo .mat::after { top: 16px; left: 16px; right: 16px; bottom: 16px; }
+    }
+
+    /* Botón carta */
+    .open-letter {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 26px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 16px;
+      color: #fdf8f2;
+      background: linear-gradient(180deg, #c07a69 0%, #a85e50 100%);
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(120, 60, 50, 0.28), 0 1px 2px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      letter-spacing: 0.3px;
+    }
+    .open-letter:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(120, 60, 50, 0.32), 0 2px 4px rgba(0,0,0,0.1);
+      filter: brightness(1.03);
+    }
+    .open-letter:active {
+      transform: translateY(0);
+    }
+    .open-letter .btn-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 42, 32, 0.35);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .modal-overlay.show {
+      display: flex;
+      opacity: 1;
+    }
+    .modal {
+      position: relative;
+      background: #fbf7f1;
+      max-width: 720px;
+      width: min(720px, 94vw);
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 42px 46px 38px;
+      border-radius: 6px;
+      box-shadow:
+        0 20px 60px rgba(30, 20, 12, 0.35),
+        0 4px 12px rgba(30, 20, 12, 0.15),
+        0 0 0 1px rgba(120, 90, 60, 0.15);
+      border: 10px solid transparent;
+      background-image:
+        linear-gradient(#fbf7f1, #fbf7f1),
+        linear-gradient(135deg, #d8c9ad, #f3ead8, #d2bf9f);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      animation: modalIn 0.45s ease;
+    }
+    @keyframes modalIn {
+      from { transform: translateY(20px) scale(0.98); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 32px;
+      line-height: 1;
+      color: #9a8575;
+      cursor: pointer;
+      padding: 4px 8px;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .modal-close:hover {
+      color: #6b4f42;
+      transform: scale(1.08);
+    }
+    .modal-eyebrow {
+      font-family: 'Caveat', cursive;
+      font-size: 28px;
+      color: #b86b5a;
+      margin: 0 0 6px 0;
+      text-align: center;
+    }
+    .modal h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(28px, 5vw, 42px);
+      color: #4a372c;
+      margin: 0;
+      text-align: center;
+      font-weight: 700;
+    }
+    .modal-divider {
+      text-align: center;
+      color: #c9a98a;
+      font-size: 20px;
+      margin: 16px 0 22px;
+      position: relative;
+    }
+    .modal-divider::before,
+    .modal-divider::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      height: 1px;
+      width: 28%;
+      background: linear-gradient(to right, transparent, #d4c4a8);
+    }
+    .modal-divider::before { left: 10%; }
+    .modal-divider::after { right: 10%; background: linear-gradient(to left, transparent, #d4c4a8); }
+
+    .letter-body {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.85;
+      color: #4f4138;
+      text-align: left;
+    }
+    .letter-body p {
+      margin: 0 0 18px 0;
+    }
+    .letter-body p:last-child {
+      margin-bottom: 0;
+    }
+    .letter-body .signature {
+      margin-top: 28px;
+      font-family: 'Caveat', cursive;
+      font-size: 30px;
+      color: #b86b5a;
+      text-align: right;
+    }
+
+    @media (max-width: 700px) {
+      .title-card { padding: 28px 24px 24px; }
+      .photo { padding: 10px; }
+      .photo .mat::after { top: 16px; left: 16px; right: 16px; bottom: 16px; }
+      .modal { padding: 32px 24px 28px; }
+      .letter-body { font-size: 16px; line-height: 1.75; }
+      .letter-body .signature { font-size: 26px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wall { animation: none; transform: translate(-50%, -50%) scale(1.02); }
+      .photo { animation: none !important; }
+      .modal { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="wall" id="wall" aria-hidden="true"></div>
+
+    <div class="glow"></div>
+
+    <div class="title-card">
+      <span class="corner tl"></span>
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
+      <span class="corner br"></span>
+      <p class="eyebrow">para mi persona favorita</p>
+      <h1>
+        Feliz 11 meses de mejores amigos
+        <span class="script">gracias por hacer mi vida más bonita</span>
+      </h1>
+      <div class="divider">&#10047;</div>
+      <p class="note">Momentos que guardo como tesoros.</p>
+      <button class="open-letter" id="openLetter" type="button">
+        <span class="btn-icon">&#9993;</span>
+        Leer mi mensaje
+      </button>
+    </div>
+  </div>
+
+  <p class="footer-hint">hecho con cariño &#9829;</p>
+
+  <!-- Modal mensaje -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeLetter" type="button" aria-label="Cerrar">&times;</button>
+      <p class="modal-eyebrow">Para ti</p>
+      <h2 id="modalTitle">Mi mejor amiga, mi novia</h2>
+      <div class="modal-divider">&#10047;</div>
+      <div class="letter-body">
+        <p>Mi princesa, la verdad me hace muy feliz que, ahora que eres mi novia, sigas siendo mi mejor amiga, no sabes cuanto le pido a Dios que esta amistad nunca termine, gracias por ser como eres conmigo, gracias por aceptarme tal y como soy, por recibir cada expresión de cariño hacia ti.</p>
+        <p>Me duele tanto sentirte tan lejos de mi, quisiera poder tenerte cerca cada día, poder abrazarte, poder tomar tu mano, poder hablar contigo son paredes ni filtro, gracias por ser, estar en mi vida y permitirme estar en la tuya.</p>
+        <p class="signature">Att: Tu mejor amigo y eterno enamorado</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Fotos de la carpeta "fotitos" (misma carpeta donde está este HTML)
+    const photos = [
+      "fotitos/WhatsApp Image 2026-12-16 at 10.44.59 PM (1).jpeg",
+      "fotitos/WhatsApp Image 2026-12-16 at 10.44.59 PM (2).jpeg",
+      "fotitos/WhatsApp Image 2026-12-16 at 10.44.59 PM (3).jpeg",
+      "fotitos/WhatsApp Image 2026-12-16 at 10.44.59 PM.jpeg",
+      "fotitos/WhatsApp Image 2026-12-16 at 10.45.00 PM (1).jpeg",
+      "fotitos/WhatsApp Image 2026-12-16 at 10.45.00 PM (2).jpeg",
+      "fotitos/WhatsApp Image 2026-12-16 at 10.45.00 PM (3).jpeg",
+      "fotitos/WhatsApp Image 2026-12-16 at 10.45.00 PM (4).jpeg",
+      "fotitos/WhatsApp Image 2026-12-16 at 10.45.00 PM (5).jpeg",
+      "fotitos/WhatsApp Image 2026-12-16 at 10.45.00 PM.jpeg"
+    ];
+
+    const wall = document.getElementById('wall');
+
+    // Layout: a scattered collage that fills the big wall.
+    // Positions are in percentages of the wall container.
+    // Fotos más grandes para acaparar casi todo el espacio.
+    const slots = [
+      // izquierda
+      { x: -2, y: -2, w: 430, h: 520, r: -7,  c: 0 },
+      { x: 6,  y: 34, w: 420, h: 500, r: 5,   c: 1 },
+      { x: -1, y: 64, w: 450, h: 430, r: -4,  c: 2 },
+      // arriba / centro
+      { x: 22, y: -4, w: 420, h: 500, r: 6,   c: 3 },
+      { x: 44, y: -2, w: 400, h: 480, r: -5,  c: 4 },
+      { x: 64, y: -3, w: 430, h: 520, r: 4,   c: 5 },
+      // medio (rodeando el título)
+      { x: 20, y: 58, w: 420, h: 500, r: -6,  c: 6 },
+      { x: 42, y: 62, w: 440, h: 420, r: 3,   c: 7 },
+      { x: 64, y: 56, w: 420, h: 500, r: -7,  c: 8 },
+      // derecha
+      { x: 78, y: 0,  w: 440, h: 530, r: 7,   c: 9 },
+      { x: 74, y: 36, w: 420, h: 500, r: -5,  c: 0 },
+      { x: 78, y: 66, w: 430, h: 420, r: 6,   c: 1 },
+      // rellenos para que se vea bien lleno
+      { x: 14, y: 16, w: 340, h: 400, r: 9,   c: 2 },
+      { x: 70, y: 18, w: 340, h: 400, r: -9,  c: 3 },
+      { x: 32, y: 28, w: 320, h: 380, r: -3,  c: 4 },
+      { x: 54, y: 28, w: 320, h: 380, r: 8,   c: 5 },
+      { x: 10, y: 78, w: 360, h: 340, r: 4,   c: 6 },
+      { x: 48, y: 78, w: 360, h: 340, r: -4,  c: 7 },
+      { x: 72, y: 80, w: 360, h: 340, r: 3,   c: 8 },
+      { x: 86, y: 44, w: 340, h: 400, r: -8,  c: 9 }
+    ];
+
+    function createPhoto(slot, index) {
+      const el = document.createElement('div');
+      el.className = 'photo';
+
+      // Escala mayor para que las fotos dominen la pantalla
+      const scaleBase = Math.min(window.innerWidth, window.innerHeight) / 1100;
+      const scale = Math.max(0.75, Math.min(1.45, scaleBase));
+      const w = Math.round(slot.w * scale);
+      const h = Math.round(slot.h * scale);
+
+      el.style.width = w + 'px';
+      el.style.height = h + 'px';
+      el.style.left = slot.x + '%';
+      el.style.top = slot.y + '%';
+
+      // rotation + gentle bob
+      const rot = slot.r;
+      el.style.transform = `rotate(${rot}deg)`;
+      el.style.animation = `bob ${7 + (index % 5) * 1.3}s ease-in-out ${ (index % 7) * 0.4 }s infinite`;
+
+      // tape style variation
+      const tapeClass = index % 3 === 0 ? 'tape-left' : (index % 3 === 1 ? 'tape-right' : '');
+      const tape = tapeClass ? `<span class="tape ${tapeClass}"></span>` : `<span class="tape"></span>`;
+
+      const src = photos[slot.c % photos.length];
+
+      el.innerHTML = `
+        ${tape}
+        <div class="mat" style="width:100%; height:100%; position:relative;">
+          <img src="${src}" alt="Recuerdo ${ (slot.c % photos.length) + 1 }" loading="lazy" />
+        </div>
+      `;
+
+      // make the image fill the available frame area (inside padding)
+      const mat = el.querySelector('.mat');
+      mat.style.height = (h - 28) + 'px'; // padding top+bottom compensation
+
+      // small random z layering but keep center area readable
+      const centerDist = Math.hypot((slot.x + 5) - 50, (slot.y + 10) - 50);
+      el.style.zIndex = String(5 + Math.round((100 - centerDist) / 10));
+
+      return el;
+    }
+
+    function render() {
+      wall.innerHTML = '';
+      // Shuffle-free but stable layout
+      slots.forEach((slot, i) => {
+        wall.appendChild(createPhoto(slot, i));
+      });
+    }
+
+    render();
+
+    // Re-render on resize to rescale photo sizes nicely
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(render, 200);
+    });
+
+    // Modal carta
+    const openBtn = document.getElementById('openLetter');
+    const overlay = document.getElementById('modalOverlay');
+    const closeBtn = document.getElementById('closeLetter');
+
+    function openModal() {
+      overlay.style.display = 'flex';
+      // forzar reflow para que la transición de opacidad funcione
+      void overlay.offsetWidth;
+      overlay.classList.add('show');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      overlay.classList.remove('show');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        if (!overlay.classList.contains('show')) overlay.style.display = 'none';
+      }, 350);
+    }
+
+    openBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay.classList.contains('show')) closeModal();
+    });
+  </script>
+</body>
+</html>
